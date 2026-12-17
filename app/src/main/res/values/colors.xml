@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 调色板（靛蓝主色调） -->
+    <color name="colorPrimary">#4A54D6</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryContainer">#DFE0FF</color>
+    <color name="colorOnPrimaryContainer">#000E5E</color>
+
+    <color name="colorSecondary">#5B5D72</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryContainer">#DFE1F9</color>
+    <color name="colorOnSecondaryContainer">#181A2C</color>
+
+    <color name="colorSurface">#FAF8FF</color>
+    <color name="colorOnSurface">#1A1B22</color>
+    <color name="colorSurfaceVariant">#E3E1EC</color>
+    <color name="colorOnSurfaceVariant">#46464F</color>
+    <color name="colorSurfaceContainer">#EEEDF5</color>
+    <color name="colorSurfaceContainerHigh">#E8E7F0</color>
+    <color name="colorOutline">#767680</color>
+
+    <color name="colorError">#BA1A1A</color>
+
+    <color name="colorPrimaryDark">#1A1B22</color>
+    <color name="blue">#0000FF</color>
+    <color name="gold">#CD7F32</color>
+    <color name="colorDarkGrey">#333333</color>
+    <color name="colorLightGrey">#a6a6a6</color>
+    <color name="colorSkyBlue">#55acff</color>
+    <color name="colorDustyBlue">#51749d</color>
+    <color name="colorWhite">#FFFFFF</color>
+</resources>

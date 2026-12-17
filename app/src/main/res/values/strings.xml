@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">FloatingClock</string>
+    <string name="clocksize">Set Clock Size: </string>
+    <string name="clocksizeremind">Please enter a positive integer less than 100</string>
+    <string name="currentclocksize">Current Clock Size: </string>
+    <string name="clockalpha">Set Text Alpha: </string>
+    <string name="clockalpharemind">Please enter an integer between 1 and 100</string>
+    <string name="currentclockalpha">Current Text Alpha: </string>
+    <string name="run_in_background">Run In Background: </string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+
+    <!-- Master switch -->
+    <string name="enable_floating_window">Enable Floating Window</string>
+    <string name="enable_floating_window_hint">Master switch. The floating clock only works when this is on. Turning it on enables the resident service; turning it off stops all app functions and disables the resident service.</string>
+
+    <!-- Sections -->
+    <string name="section_clock">Clock Settings</string>
+    <string name="section_display">Display Options</string>
+    <string name="size_label">Clock Size</string>
+    <string name="alpha_label">Text Alpha</string>
+    <string name="privilege_overlay_hint">Floating window permission is required, please grant it</string>
+    <string name="privilege_overlay_granted">Floating window permission granted</string>
+    <string name="privilege_overlay_denied">Floating window permission denied</string>
+
+    <!-- High privilege section -->
+    <string name="high_privilege_title">High Privilege Features</string>
+    <string name="privilege_current_status">Current Privilege: </string>
+    <string name="privilege_status_none">None</string>
+    <string name="privilege_status_shizuku">Shizuku (granted)</string>
+    <string name="privilege_status_shizuku_ungranted">Shizuku (running, not granted)</string>
+    <string name="privilege_status_root">Root</string>
+    <string name="request_privilege">Request Higher Privilege</string>
+    <string name="privilege_already_granted">Higher privilege already granted</string>
+    <string name="privilege_shizuku_start_hint">Shizuku is installed but not running. Please start it in Shizuku app, then tap again</string>
+    <string name="privilege_shizuku_granted">Shizuku permission granted</string>
+    <string name="privilege_shizuku_denied">Shizuku permission denied</string>
+    <string name="privilege_root_requesting">Shizuku unavailable, requesting Root permission…</string>
+    <string name="privilege_root_granted">Root permission granted</string>
+    <string name="privilege_root_denied">Root request failed or denied</string>
+
+    <!-- Fullscreen only -->
+    <string name="fullscreen_only">Show Only In Fullscreen: </string>
+    <string name="fullscreen_only_hint">When enabled, the floating clock is only shown while the status bar is hidden (fullscreen)</string>
+
+    <!-- Black/whitelist filter -->
+    <string name="blacklist_mode">Blacklist Mode: </string>
+    <string name="whitelist_mode">Whitelist Mode: </string>
+    <string name="edit_blacklist">Edit</string>
+    <string name="edit_whitelist">Edit</string>
+    <string name="edit_list_saved">List saved</string>
+    <string name="filter_privilege_required">Requires high privilege (Shizuku/Root) to detect the foreground app</string>
+    <string name="filter_mode_hint">Blacklist and whitelist are stored separately and do not affect each other. Enabling one mode automatically disables the other; both can be off. When a mode is on, the clock is only shown in fullscreen if the foreground app is not in the blacklist (blacklist mode) or is in the whitelist (whitelist mode). Requires high privilege to detect the foreground app.</string>
+
+    <!-- App picker page -->
+    <string name="app_picker_title_blacklist">Select Blacklist Apps</string>
+    <string name="app_picker_title_whitelist">Select Whitelist Apps</string>
+    <string name="app_picker_search_hint">Search app name or package name</string>
+    <string name="app_picker_show_system">Show system apps</string>
+    <string name="app_picker_header_selected">Selected (%1$d)</string>
+    <string name="app_picker_header_all">All apps (%1$d)</string>
+    <string name="app_picker_empty">No matching apps</string>
+    <string name="app_picker_selected_count">%1$d selected</string>
+    <string name="save">Save</string>
+
+    <!-- Tap clock to home -->
+    <string name="click_to_home">Tap Clock to Go Home: </string>
+    <string name="click_to_home_hint">When enabled, tapping the floating clock returns to the home screen; when disabled, the clock can only be dragged</string>
+
+    <!-- Auto start on boot -->
+    <string name="auto_start_on_boot">Auto Start on Boot: </string>
+    <string name="auto_start_on_boot_hint">When enabled, the floating clock starts automatically after boot. Requires the floating window permission to be granted</string>
+
+    <!-- Keep-alive foreground notification -->
+    <string name="keepalive_channel_name">Floating clock service</string>
+    <string name="keepalive_channel_desc">Keeps the floating clock running in the background</string>
+    <string name="keepalive_notification_title">Floating clock is running</string>
+    <string name="keepalive_notification_text">Tap to open settings</string>
+
+</resources>
