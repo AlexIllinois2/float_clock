@@ -3,9 +3,7 @@ package com.github.AlexIllinois2.float_clock.util;
 import android.text.TextUtils;
 
 import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -139,9 +137,7 @@ public class ClockInfo {
             return null;
         }
 
-        Type type = new TypeToken<ClockInfo>() {
-        }.getType();
-        ClockInfo clockInfo = new Gson().fromJson(json, type);
-        return clockInfo;
+        // 不用 TypeToken：R8 会裁掉泛型 Signature，Gson 运行时会抛 "Missing type parameter"
+        return new Gson().fromJson(json, ClockInfo.class);
     }
 }
