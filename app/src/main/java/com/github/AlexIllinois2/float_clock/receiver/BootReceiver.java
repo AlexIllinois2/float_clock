@@ -15,7 +15,7 @@ import com.github.AlexIllinois2.float_clock.util.SharedPreferencesUtil;
 
 /**
  * 常驻保活广播：监听开机完成 / 应用更新 / 用户解锁，
- * 在满足「后台常驻」开关 + 悬浮窗权限时拉起悬浮时钟服务，并顺带安排定时巡检。
+ * 在总开关启用 + 悬浮窗权限满足时拉起悬浮时钟服务，并顺带安排定时巡检。
  *
  * <p>拥有 SYSTEM_ALERT_WINDOW（悬浮窗）权限的应用可豁免 Android 8.0+ 的后台启动服务限制，
  * 本应用在启动服务前必定先检查悬浮窗权限，因此使用 Context#startService 即可正常工作。
@@ -47,11 +47,6 @@ public class BootReceiver extends BroadcastReceiver {
         // 总开关：未启用悬浮窗时本 app 功能全部停用，不做任何拉起/保活
         if (!SharedPreferencesUtil.isFloatingEnabled(appContext)) {
             LogUtil.i("BootReceiver: floating window disabled, skip");
-            return;
-        }
-        // 后台常驻关闭时不做任何保活
-        if (!SharedPreferencesUtil.isRunInBackground(appContext)) {
-            LogUtil.i("BootReceiver: keep-alive disabled, skip");
             return;
         }
         // 开机/更新场景额外尊重「开机自启」开关；解锁补拉不受其限制（服务可能只是被临时清理）

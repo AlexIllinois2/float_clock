@@ -19,18 +19,16 @@ public class KeepAliveJobService extends JobService {
             @Override
             public void run() {
                 boolean floatingEnabled = SharedPreferencesUtil.isFloatingEnabled(getApplicationContext());
-                boolean keepAliveEnabled = SharedPreferencesUtil.isRunInBackground(getApplicationContext());
                 boolean overlayGranted = KeepAliveUtil.canDrawOverlay(getApplicationContext());
                 boolean running = KeepAliveUtil.isServiceRunning(getApplicationContext(), FloatingService.class);
 
                 LogUtil.i("KeepAliveJob: floating=" + floatingEnabled
-                        + ", enabled=" + keepAliveEnabled
                         + ", overlay=" + overlayGranted + ", running=" + running);
 
-                if (floatingEnabled && keepAliveEnabled && overlayGranted && !running) {
+                if (floatingEnabled && overlayGranted && !running) {
                     KeepAliveUtil.startService(getApplicationContext());
                 }
-                if (floatingEnabled && keepAliveEnabled && overlayGranted) {
+                if (floatingEnabled && overlayGranted) {
                     KeepAliveUtil.applyPrivilegedKeepAlive(getApplicationContext());
                 }
                 // 任务是一次性的，jobFinished 后由 KeepAliveUtil 的周期 schedule 继续下一轮

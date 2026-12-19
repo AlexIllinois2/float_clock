@@ -7,7 +7,6 @@ import android.text.TextUtils;
 public class SharedPreferencesUtil {
     public static final String PREFERENCES_NAME = "com.avatarmind.floatclock_preferences";
     public static final String CLOCKINFO = "clockinfo";
-    public static final String isRunInBackground = "isRunInBackground";
     public static final String ONLY_SHOW_IN_FULLSCREEN = "onlyShowInFullscreen";
     /** 过滤模式：0=不启用，1=黑名单模式，2=白名单模式（两者互斥，可同时关闭） */
     public static final String FILTER_MODE = "filterMode";
@@ -32,12 +31,6 @@ public class SharedPreferencesUtil {
 
             if (!sharedPreferences.contains(CLOCKINFO)) {
                 sharedPreferencesEditor.putString(CLOCKINFO, ClockInfo.getDefault());
-                sharedPreferencesEditor.apply();
-            }
-
-            if (!sharedPreferences.contains(isRunInBackground)) {
-                // 常驻型应用：默认开启后台常驻保活
-                sharedPreferencesEditor.putBoolean(isRunInBackground, true);
                 sharedPreferencesEditor.apply();
             }
 
@@ -90,35 +83,6 @@ public class SharedPreferencesUtil {
             sharedPreferencesEditor.putString(CLOCKINFO, clockInfo.getString());
             sharedPreferencesEditor.apply();
         }
-    }
-
-    public static boolean isExit(Context context) {
-        if (context != null) {
-            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-            return sharedPreferences.getBoolean(isRunInBackground, false);
-        }
-
-        return false;
-    }
-
-    public static void setIsExit(Context context, boolean ret) {
-        if (context != null) {
-            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-            SharedPreferences.Editor sharedPreferencesEditor = sharedPreferences.edit();
-
-            sharedPreferencesEditor.putBoolean(isRunInBackground, ret);
-            sharedPreferencesEditor.apply();
-        }
-    }
-
-    /** 「后台常驻保活」开关（与 isExit 指向同一个键，语义更直观） */
-    public static boolean isRunInBackground(Context context) {
-        return isExit(context);
-    }
-
-    /** 设置「后台常驻保活」开关 */
-    public static void setRunInBackground(Context context, boolean ret) {
-        setIsExit(context, ret);
     }
 
     public static boolean isOnlyShowInFullscreen(Context context) {

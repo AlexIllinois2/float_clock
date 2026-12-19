@@ -3,10 +3,9 @@
     <string name="clocksize">设置时钟大小</string>
     <string name="clocksizeremind">请输入一个小于100的正整数</string>
     <string name="currentclocksize">当前时钟大小</string>
-    <string name="clockalpha">设置文字透明度</string>
+    <string name="clockalpha">设置文字不透明度</string>
     <string name="clockalpharemind">请输入 1-100 之间的整数</string>
-    <string name="currentclockalpha">当前文字透明度</string>
-    <string name="run_in_background">后台运行</string>
+    <string name="currentclockalpha">当前文字不透明度</string>
     <string name="open">开</string>
     <string name="close">关</string>
 
@@ -18,7 +17,7 @@
     <string name="section_clock">时钟设置</string>
     <string name="section_display">显示选项</string>
     <string name="size_label">时钟大小</string>
-    <string name="alpha_label">文字透明度</string>
+    <string name="alpha_label">文字不透明度</string>
     <string name="privilege_overlay_hint">需要悬浮窗权限，请前往授权</string>
     <string name="privilege_overlay_granted">悬浮窗权限授权成功</string>
     <string name="privilege_overlay_denied">悬浮窗权限授权失败</string>

@@ -158,17 +158,6 @@
                         android:text="@string/click_to_home"
                         android:textAppearance="@style/TextAppearance.RowTitle" />
 
-                    <!-- 后台常驻保活（受总开关控制） -->
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/st_close_clock"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:paddingTop="8dp"
-                        android:paddingBottom="8dp"
-                        android:text="@string/run_in_background"
-                        android:textAppearance="@style/TextAppearance.RowTitle" />
-
                     <!-- 开机自动启动 -->
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/st_auto_start"

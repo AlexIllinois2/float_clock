@@ -28,9 +28,8 @@ public class RestartReceiver extends BroadcastReceiver {
             LogUtil.i("RestartReceiver: floating window disabled, skip");
             return;
         }
-        if (!SharedPreferencesUtil.isRunInBackground(app)
-                || !KeepAliveUtil.canDrawOverlay(app)) {
-            LogUtil.i("RestartReceiver: keep-alive disabled or no overlay, skip");
+        if (!KeepAliveUtil.canDrawOverlay(app)) {
+            LogUtil.i("RestartReceiver: no overlay permission, skip");
             return;
         }
         if (KeepAliveUtil.isServiceRunning(app, com.github.AlexIllinois2.float_clock.service.FloatingService.class)) {

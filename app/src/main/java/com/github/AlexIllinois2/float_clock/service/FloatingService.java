@@ -147,13 +147,12 @@ public class FloatingService extends Service {
 
     /**
      * 用户从「最近任务」划掉应用时回调。常驻模式下安排一次性闹钟延迟重建，
-     * 保证时钟继续悬浮；关闭常驻开关时不重建。
+     * 保证时钟继续悬浮；总开关关闭时不重建。
      */
     @Override
     public void onTaskRemoved(Intent rootIntent) {
         super.onTaskRemoved(rootIntent);
         if (SharedPreferencesUtil.isFloatingEnabled(this)
-                && SharedPreferencesUtil.isRunInBackground(this)
                 && KeepAliveUtil.canDrawOverlay(this)) {
             LogUtil.i("onTaskRemoved: schedule restart alarm");
             KeepAliveUtil.scheduleRestartAlarm(this);

@@ -48,11 +48,8 @@ public class MainActivity extends Activity {
     private MaterialSwitch mStFullscreenOnly;
     private MaterialSwitch mStBlacklist;
     private MaterialSwitch mStWhitelist;
-    /** 总开关及与其联动的开关 */
+    /** 总开关 */
     private MaterialSwitch mStEnableFloating;
-    private MaterialSwitch mStCloseClock;
-    /** 程序化同步开关状态时避免触发监听器 */
-    private boolean mUpdatingEnableSwitch = false;
     /** 避免互斥逻辑联动 setChecked 时重复触发监听 */
     private boolean mUpdatingFilterSwitches = false;
     /** Shizuku 未启动时置 true，服务启动后自动补一次授权申请 */
@@ -144,33 +141,12 @@ public class MainActivity extends Activity {
 
         // ===== 总开关：启用悬浮窗 =====
         mStEnableFloating = (MaterialSwitch) findViewById(R.id.st_enable_floating);
-        mStCloseClock = (MaterialSwitch) findViewById(R.id.st_close_clock);
         mStEnableFloating.setChecked(SharedPreferencesUtil.isFloatingEnabled(MainActivity.this));
         syncDependentSettingsEnabled(mStEnableFloating.isChecked());
         mStEnableFloating.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (mUpdatingEnableSwitch) {
-                    return;
-                }
                 onFloatingSwitchChanged(isChecked);
-            }
-        });
-
-        // ===== 后台常驻保活（受总开关控制） =====
-        mStCloseClock.setChecked(SharedPreferencesUtil.isRunInBackground(MainActivity.this));
-        mStCloseClock.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (mUpdatingEnableSwitch) {
-                    return;
-                }
-                SharedPreferencesUtil.setRunInBackground(MainActivity.this, isChecked);
-                if (isChecked) {
-                    startKeepAliveChain();
-                } else {
-                    stopKeepAliveChain();
-                }
             }
         });
 
@@ -231,8 +207,7 @@ public class MainActivity extends Activity {
         }
 
         // 常驻型应用：离开设置页不再停止悬浮服务。
-        // 服务的停止只由「启用悬浮窗」总开关 / 「后台常驻保活」开关显式控制，
-        // 避免退出页面导致时钟消失。
+        // 服务的停止只由「启用悬浮窗」总开关显式控制，避免退出页面导致时钟消失。
     }
 
     @Override
@@ -282,16 +257,15 @@ public class MainActivity extends Activity {
 
     /**
      * 启用悬浮窗总开关变化：
-     * - 开启：同步打开常驻服务，拉起悬浮服务 + 巡检 + 高权限保活（无悬浮窗权限则先申请）；
-     * - 关闭：停止悬浮服务并取消巡检/重建闹钟，同时关闭「后台常驻保活」开关。
+     * - 开启：拉起悬浮服务 + 巡检 + 高权限保活（无悬浮窗权限则先申请）；
+     * - 关闭：停止悬浮服务并取消巡检/重建闹钟。
+     * 本应用为常驻型，后台保活由总开关统一控制，不再单独提供开关。
      */
     private void onFloatingSwitchChanged(boolean enabled) {
         SharedPreferencesUtil.setFloatingEnabled(MainActivity.this, enabled);
         syncDependentSettingsEnabled(enabled);
 
         if (enabled) {
-            SharedPreferencesUtil.setRunInBackground(MainActivity.this, true);
-            setSwitchCheckedSilently(mStCloseClock, true);
             if (KeepAliveUtil.canDrawOverlay(MainActivity.this)) {
                 startKeepAliveChain();
             } else {
@@ -300,23 +274,14 @@ public class MainActivity extends Activity {
             }
         } else {
             stopKeepAliveChain();
-            SharedPreferencesUtil.setRunInBackground(MainActivity.this, false);
-            setSwitchCheckedSilently(mStCloseClock, false);
         }
-    }
-
-    /** 程序化设置开关状态，不触发监听器 */
-    private void setSwitchCheckedSilently(MaterialSwitch target, boolean checked) {
-        mUpdatingEnableSwitch = true;
-        target.setChecked(checked);
-        mUpdatingEnableSwitch = false;
     }
 
     /** 总开关关闭时置灰其余设置项，避免用户误以为功能仍可用 */
     private void syncDependentSettingsEnabled(boolean enabled) {
         int[] dependentIds = {
                 R.id.slider_clocksize, R.id.slider_clockalpha,
-                R.id.st_close_clock, R.id.st_click_to_home, R.id.st_auto_start,
+                R.id.st_click_to_home, R.id.st_auto_start,
                 R.id.btn_request_privilege, R.id.st_fullscreen_only,
                 R.id.st_blacklist, R.id.btn_edit_blacklist,
                 R.id.st_whitelist, R.id.btn_edit_whitelist
@@ -331,11 +296,10 @@ public class MainActivity extends Activity {
 
     /**
      * 启动完整保活链路：悬浮服务 + 定时巡检 + 高权限保活。
-     * 总开关未启用 / 关闭「后台常驻」开关时不启动，尊重用户选择。
+     * 总开关未启用时不启动。
      */
     private void startKeepAliveChain() {
-        if (!SharedPreferencesUtil.isFloatingEnabled(MainActivity.this)
-                || !SharedPreferencesUtil.isRunInBackground(MainActivity.this)) {
+        if (!SharedPreferencesUtil.isFloatingEnabled(MainActivity.this)) {
             return;
         }
         Util.startService(MainActivity.this, FloatingService.class);

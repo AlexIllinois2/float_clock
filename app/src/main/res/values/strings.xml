@@ -6,7 +6,6 @@
     <string name="clockalpha">Set Text Alpha: </string>
     <string name="clockalpharemind">Please enter an integer between 1 and 100</string>
     <string name="currentclockalpha">Current Text Alpha: </string>
-    <string name="run_in_background">Run In Background: </string>
     <string name="open">Open</string>
     <string name="close">Close</string>
 
