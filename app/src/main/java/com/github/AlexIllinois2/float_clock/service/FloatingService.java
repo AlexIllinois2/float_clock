@@ -30,6 +30,7 @@ import com.github.AlexIllinois2.float_clock.util.KeepAliveUtil;
 import com.github.AlexIllinois2.float_clock.util.LogUtil;
 import com.github.AlexIllinois2.float_clock.util.SharedPreferencesUtil;
 import com.github.AlexIllinois2.float_clock.util.event.UpdateClockViewEvent;
+import com.github.AlexIllinois2.float_clock.util.event.UpdateSecondsFormatEvent;
 import com.github.AlexIllinois2.float_clock.util.event.UpdateShowModeEvent;
 import com.github.AlexIllinois2.float_clock.view.OutlinedTextClock;
 
@@ -55,6 +56,9 @@ public class FloatingService extends Service {
     private int mTouchSlop;
     /** 当前屏幕方向（横竖屏分别持久化位置） */
     private int mOrientation;
+    /** 竖屏/横屏时是否显示秒（横竖屏分开控制） */
+    private boolean mShowSecondsPortrait = true;
+    private boolean mShowSecondsLandscape = true;
 
     // 仅全屏/隐藏状态栏时显示相关
     private boolean mOnlyShowInFullscreen = false;
@@ -230,6 +234,7 @@ public class FloatingService extends Service {
         if (newConfig.orientation != mOrientation) {
             mOrientation = newConfig.orientation;
             applyOrientationPosition();
+            applySecondsFormat();
         }
     }
 
@@ -259,14 +264,16 @@ public class FloatingService extends Service {
         layoutParams.width = WindowManager.LayoutParams.WRAP_CONTENT;
         layoutParams.height = WindowManager.LayoutParams.WRAP_CONTENT;
         mOrientation = getResources().getConfiguration().orientation;
+        mShowSecondsPortrait = SharedPreferencesUtil.isShowSecondsPortrait(FloatingService.this);
+        mShowSecondsLandscape = SharedPreferencesUtil.isShowSecondsLandscape(FloatingService.this);
         layoutParams.x = clockInfo.getXForOrientation(mOrientation);
         layoutParams.y = clockInfo.getYForOrientation(mOrientation);
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) {
             mTouchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
             mTextClock = new OutlinedTextClock(getApplicationContext());
-            mTextClock.setFormat24Hour("HH:mm:ss");
             mTextClock.setGravity(Gravity.CENTER);
+            applySecondsFormat();
             applyClockStyle(clockInfo);
             mTextClock.setOnTouchListener(new FloatingOnTouchListener());
 
@@ -281,6 +288,20 @@ public class FloatingService extends Service {
     }
 
     // ==================== 悬浮窗时钟 ====================
+
+    /**
+     * 按当前屏幕方向应用时间格式：
+     * 竖屏按"竖屏显示秒"开关、横屏按"横屏显示秒"开关，
+     * 开时为 HH:mm:ss，关时为 HH:mm。
+     */
+    private void applySecondsFormat() {
+        if (mTextClock == null) {
+            return;
+        }
+        boolean showSeconds = mOrientation == Configuration.ORIENTATION_LANDSCAPE
+                ? mShowSecondsLandscape : mShowSecondsPortrait;
+        mTextClock.setFormat24Hour(showSeconds ? "HH:mm:ss" : "HH:mm");
+    }
 
     /**
      * 屏幕方向变化后，把悬浮窗切到该方向上次保存的位置（横竖屏坐标分开存）。
@@ -652,6 +673,16 @@ public class FloatingService extends Service {
             mClockInfo = clockInfo;
             SharedPreferencesUtil.setClockInfo(FloatingService.this, clockInfo);
         }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onEventMainThread(UpdateSecondsFormatEvent event) {
+        if (event == null) {
+            return;
+        }
+        mShowSecondsPortrait = event.isShowSecondsPortrait();
+        mShowSecondsLandscape = event.isShowSecondsLandscape();
+        applySecondsFormat();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

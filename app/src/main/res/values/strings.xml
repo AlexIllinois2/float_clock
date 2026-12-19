@@ -70,6 +70,10 @@
     <string name="auto_start_on_boot">Auto Start on Boot: </string>
     <string name="auto_start_on_boot_hint">When enabled, the floating clock starts automatically after boot. Requires the floating window permission to be granted</string>
 
+    <!-- Show seconds by orientation -->
+    <string name="show_seconds_portrait">Show Seconds in Portrait: </string>
+    <string name="show_seconds_landscape">Show Seconds in Landscape: </string>
+
     <!-- Keep-alive foreground notification -->
     <string name="keepalive_channel_name">Floating clock service</string>
     <string name="keepalive_channel_desc">Keeps the floating clock running in the background</string>

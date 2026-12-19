@@ -70,6 +70,10 @@
     <string name="auto_start_on_boot">开机自动启动</string>
     <string name="auto_start_on_boot_hint">开启后，手机重启时悬浮时钟会自动启动。需要已授予悬浮窗权限</string>
 
+    <!-- 按方向显示秒 -->
+    <string name="show_seconds_portrait">竖屏显示秒</string>
+    <string name="show_seconds_landscape">横屏显示秒</string>
+
     <!-- 保活前台服务通知 -->
     <string name="keepalive_channel_name">悬浮时钟服务</string>
     <string name="keepalive_channel_desc">保持悬浮时钟在后台常驻运行</string>

@@ -168,6 +168,27 @@
                         android:paddingBottom="8dp"
                         android:text="@string/auto_start_on_boot"
                         android:textAppearance="@style/TextAppearance.RowTitle" />
+
+                    <!-- 竖屏显示秒 -->
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/st_show_seconds_portrait"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:text="@string/show_seconds_portrait"
+                        android:textAppearance="@style/TextAppearance.RowTitle" />
+
+                    <!-- 横屏显示秒 -->
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/st_show_seconds_landscape"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:text="@string/show_seconds_landscape"
+                        android:textAppearance="@style/TextAppearance.RowTitle" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

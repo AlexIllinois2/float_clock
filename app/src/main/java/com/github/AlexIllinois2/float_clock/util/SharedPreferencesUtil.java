@@ -16,6 +16,10 @@ public class SharedPreferencesUtil {
     public static final String AUTO_START_ON_BOOT = "autoStartOnBoot";
     /** 总开关：是否启用悬浮窗。关闭时整个 app 功能停用、常驻服务禁用 */
     public static final String FLOATING_ENABLED = "floatingEnabled";
+    /** 竖屏时悬浮时钟是否显示秒 */
+    public static final String SHOW_SECONDS_PORTRAIT = "showSecondsPortrait";
+    /** 横屏时悬浮时钟是否显示秒 */
+    public static final String SHOW_SECONDS_LANDSCAPE = "showSecondsLandscape";
     public static final int FILTER_MODE_NONE = 0;
     public static final int FILTER_MODE_BLACKLIST = 1;
     public static final int FILTER_MODE_WHITELIST = 2;
@@ -58,6 +62,18 @@ public class SharedPreferencesUtil {
             if (!sharedPreferences.contains(FLOATING_ENABLED)) {
                 // 总开关默认关闭：用户主动开启后本 app 功能才生效
                 sharedPreferencesEditor.putBoolean(FLOATING_ENABLED, false);
+                sharedPreferencesEditor.apply();
+            }
+
+            if (!sharedPreferences.contains(SHOW_SECONDS_PORTRAIT)) {
+                // 竖屏默认显示秒
+                sharedPreferencesEditor.putBoolean(SHOW_SECONDS_PORTRAIT, true);
+                sharedPreferencesEditor.apply();
+            }
+
+            if (!sharedPreferences.contains(SHOW_SECONDS_LANDSCAPE)) {
+                // 横屏默认显示秒
+                sharedPreferencesEditor.putBoolean(SHOW_SECONDS_LANDSCAPE, true);
                 sharedPreferencesEditor.apply();
             }
         }
@@ -176,6 +192,44 @@ public class SharedPreferencesUtil {
             SharedPreferences.Editor sharedPreferencesEditor = sharedPreferences.edit();
 
             sharedPreferencesEditor.putBoolean(FLOATING_ENABLED, ret);
+            sharedPreferencesEditor.apply();
+        }
+    }
+
+    /** 竖屏时悬浮时钟是否显示秒（默认开） */
+    public static boolean isShowSecondsPortrait(Context context) {
+        if (context != null) {
+            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+            return sharedPreferences.getBoolean(SHOW_SECONDS_PORTRAIT, true);
+        }
+        return true;
+    }
+
+    public static void setShowSecondsPortrait(Context context, boolean ret) {
+        if (context != null) {
+            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+            SharedPreferences.Editor sharedPreferencesEditor = sharedPreferences.edit();
+
+            sharedPreferencesEditor.putBoolean(SHOW_SECONDS_PORTRAIT, ret);
+            sharedPreferencesEditor.apply();
+        }
+    }
+
+    /** 横屏时悬浮时钟是否显示秒（默认开） */
+    public static boolean isShowSecondsLandscape(Context context) {
+        if (context != null) {
+            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+            return sharedPreferences.getBoolean(SHOW_SECONDS_LANDSCAPE, true);
+        }
+        return true;
+    }
+
+    public static void setShowSecondsLandscape(Context context, boolean ret) {
+        if (context != null) {
+            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+            SharedPreferences.Editor sharedPreferencesEditor = sharedPreferences.edit();
+
+            sharedPreferencesEditor.putBoolean(SHOW_SECONDS_LANDSCAPE, ret);
             sharedPreferencesEditor.apply();
         }
     }

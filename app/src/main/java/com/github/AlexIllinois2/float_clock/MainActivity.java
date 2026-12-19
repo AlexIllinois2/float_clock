@@ -23,6 +23,7 @@ import com.github.AlexIllinois2.float_clock.util.SharedPreferencesUtil;
 import com.github.AlexIllinois2.float_clock.util.ToastUtil;
 import com.github.AlexIllinois2.float_clock.util.Util;
 import com.github.AlexIllinois2.float_clock.util.event.UpdateClockViewEvent;
+import com.github.AlexIllinois2.float_clock.util.event.UpdateSecondsFormatEvent;
 import com.github.AlexIllinois2.float_clock.util.event.UpdateShowModeEvent;
 
 import com.google.android.material.button.MaterialButton;
@@ -170,6 +171,30 @@ public class MainActivity extends Activity {
             }
         });
 
+        // ===== 竖屏显示秒 =====
+        MaterialSwitch switchSecondsPortrait = (MaterialSwitch) findViewById(R.id.st_show_seconds_portrait);
+        switchSecondsPortrait.setChecked(SharedPreferencesUtil.isShowSecondsPortrait(MainActivity.this));
+        switchSecondsPortrait.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                SharedPreferencesUtil.setShowSecondsPortrait(MainActivity.this, isChecked);
+                EventBus.getDefault().post(new UpdateSecondsFormatEvent(
+                        isChecked, SharedPreferencesUtil.isShowSecondsLandscape(MainActivity.this)));
+            }
+        });
+
+        // ===== 横屏显示秒 =====
+        MaterialSwitch switchSecondsLandscape = (MaterialSwitch) findViewById(R.id.st_show_seconds_landscape);
+        switchSecondsLandscape.setChecked(SharedPreferencesUtil.isShowSecondsLandscape(MainActivity.this));
+        switchSecondsLandscape.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                SharedPreferencesUtil.setShowSecondsLandscape(MainActivity.this, isChecked);
+                EventBus.getDefault().post(new UpdateSecondsFormatEvent(
+                        SharedPreferencesUtil.isShowSecondsPortrait(MainActivity.this), isChecked));
+            }
+        });
+
         initPrivilegeSection();
         initFullscreenSwitch();
         initFilterSwitches();
@@ -282,6 +307,7 @@ public class MainActivity extends Activity {
         int[] dependentIds = {
                 R.id.slider_clocksize, R.id.slider_clockalpha,
                 R.id.st_click_to_home, R.id.st_auto_start,
+                R.id.st_show_seconds_portrait, R.id.st_show_seconds_landscape,
                 R.id.btn_request_privilege, R.id.st_fullscreen_only,
                 R.id.st_blacklist, R.id.btn_edit_blacklist,
                 R.id.st_whitelist, R.id.btn_edit_whitelist
