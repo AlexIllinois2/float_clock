@@ -446,6 +446,13 @@ public class FloatingService extends Service {
      * 添加一个全透明、不可交互的探测窗口：
      * - Android 11+：通过 WindowInsets 监听状态栏可见性（事件驱动，无轮询开销）；
      * - Android 11 以下：轮询探测窗口在屏幕上的位置，状态栏隐藏时窗口会上移到 y=0。
+     * <p>
+     * 注意：窗口必须做到「不遮挡任何界面内容」。如果用 MATCH_PARENT 铺满整屏，
+     * 即便设置了 FLAG_NOT_TOUCHABLE，MIUI 等系统的安全敏感界面（银行、密码输入页）
+     * 也会检测到覆盖悬浮窗而拒绝操作；触摸事件也可能带上 WINDOW_IS_OBSCURED 标记。
+     * 因此这里使用 1x1 像素的迷你窗口：Android 11+ 直接放到屏幕外（y=-100），
+     * insets 回调与窗口位置无关，仍然正常工作；Android 11 以下轮询需要窗口随状态栏
+     * 上下移动，只能贴着状态栏放置，1px 的占用足以忽略。
      */
     private void attachProbe() {
         if (mProbeAdded || windowManager == null) {
@@ -460,8 +467,8 @@ public class FloatingService extends Service {
         }
         probeParams.format = PixelFormat.TRANSPARENT;
         probeParams.gravity = Gravity.TOP | Gravity.START;
-        probeParams.width = WindowManager.LayoutParams.MATCH_PARENT;
-        probeParams.height = WindowManager.LayoutParams.MATCH_PARENT;
+        probeParams.width = 1;
+        probeParams.height = 1;
         probeParams.x = 0;
         probeParams.y = 0;
         probeParams.flags = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
@@ -469,11 +476,13 @@ public class FloatingService extends Service {
                 | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL;
 
         if (SUPPORTS_INSETS_PROBE) {
-            // Android 11+：窗口铺满整屏（含状态栏区域），通过 insets 感知状态栏可见性
+            // Android 11+：允许窗口超出屏幕边界，放到 y=-100 的屏幕外区域，
+            // 不与任何界面内容重叠；insets 事件按窗口派发，与位置无关，照常回调
             probeParams.flags |= WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
                     | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
+            probeParams.y = -100;
         }
-        // Android 11 以下：不加 LAYOUT_IN_SCREEN，窗口默认位于状态栏下方，
+        // Android 11 以下：窗口默认位于状态栏下方（y = 状态栏高度），
         // 状态栏隐藏时窗口上移（y 变为 0），据此轮询判断全屏状态
 
         mProbeView = new View(getApplicationContext());
