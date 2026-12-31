@@ -1,0 +1,1 @@
+Clean floating clock overlay for fullscreen games and videos

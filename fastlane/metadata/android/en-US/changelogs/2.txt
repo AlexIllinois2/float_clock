@@ -1,0 +1,1 @@
+Floating clock with fullscreen-only mode, per-app black/white list, Material 3 UI, boot auto-start and keep-alive.

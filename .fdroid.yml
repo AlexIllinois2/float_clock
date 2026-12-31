@@ -1,0 +1,47 @@
+Categories:
+  - Clock
+License: GPL-3.0-or-later
+AuthorName: AlexIllinois2
+SourceCode: https://github.com/AlexIllinois2/float_clock
+IssueTracker: https://github.com/AlexIllinois2/float_clock/issues
+Summary: Clean floating clock overlay for fullscreen games and videos
+Description: |
+  A clean, ad-free floating clock that stays on top of other apps — made for games and fullscreen video where you want to check the time without leaving the screen.
+
+  Features:
+  - Draggable, translucent outlined clock with configurable size and opacity
+  - Show only in fullscreen (status/navigation bars hidden)
+  - Per-app blacklist / whitelist picked from the installed app list
+  - Tap the clock to return to the home screen
+  - Position saved separately for portrait and landscape
+  - Optional auto-start on boot and persistent foreground service with keep-alive
+  - Optional Shizuku or root privilege to improve background survival
+  - Material 3 UI, English and Chinese
+
+  No ads, no analytics, no network access.
+Builds:
+  - versionName: '20261231'
+    versionCode: 2
+    commit: 8289715b5b8abf0b3ff2ab02b9573c946a0390e5
+    sudo:
+      - sdkmanager "platforms;android-35" "build-tools;35.0.0"
+    prebuild:
+      - sed -i '/signingConfig/d' app/build.gradle
+      - sed -i "s/versionName releaseTime()/versionName '20261231'/" app/build.gradle
+    scanignore:
+      - gradle/wrapper/gradle-wrapper.jar
+    scandelete:
+      - app/release/FloatingClock_20220617.apk
+    gradle:
+      - yes
+    output: app/build/outputs/apk/release/app-release-unsigned.apk
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: '20261231'
+CurrentVersionCode: 2
+MaintainerNotes: |
+  Metadata in this repository follows the F-Droid fastlane structure
+  (fastlane/metadata/android/<locale>/) plus this .fdroid.yml build recipe.
+  Release builds are signed with the debug key for direct installation;
+  prebuild removes signingConfig so F-Droid can sign the APK itself.
+  Update commit / versionName / versionCode when cutting a new release.

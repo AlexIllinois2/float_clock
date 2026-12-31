@@ -1,0 +1,13 @@
+A clean, ad-free floating clock that stays on top of other apps — made for games and fullscreen video where you want to check the time without leaving the screen.
+
+Features:
+- Draggable, translucent outlined clock with configurable size and opacity
+- Show only in fullscreen (status/navigation bars hidden)
+- Per-app blacklist / whitelist picked from the installed app list
+- Tap the clock to return to the home screen
+- Position saved separately for portrait and landscape
+- Optional auto-start on boot and persistent foreground service with keep-alive
+- Optional Shizuku or root privilege to improve background survival
+- Material 3 UI, English and Chinese
+
+No ads, no analytics, no network access.
