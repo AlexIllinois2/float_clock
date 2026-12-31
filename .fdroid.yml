@@ -22,7 +22,7 @@ Description: |
 Builds:
   - versionName: '20261231'
     versionCode: 2
-    commit: 8289715b5b8abf0b3ff2ab02b9573c946a0390e5
+    commit: a2784e9
     sudo:
       - sdkmanager "platforms;android-35" "build-tools;35.0.0"
     prebuild:
